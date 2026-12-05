@@ -1,1 +1,69 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cricket King</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080d16;color:white;font-family:Arial}
+header{padding:22px;background:#141e2c;text-align:center;border-bottom:2px solid #d9ad35}
+.logo{font-size:28px;color:#f5c542;font-weight:bold}
+main{padding:18px;max-width:600px;margin:auto}
+.card{background:#172334;padding:20px;border-radius:15px;margin:18px 0;border:1px solid #34445a}
+h2{color:#f5c542}
+.teams{display:flex;justify-content:space-around;font-size:20px;font-weight:bold;margin:25px 0}
+button{background:#e9b936;color:#111;border:0;padding:13px 20px;border-radius:9px;font-weight:bold;margin:5px}
+button:disabled{opacity:.5}
+.center{text-align:center}
+small{color:#aeb9c8}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">👑 CRICKET KING</div>
+<small>YOUR CRICKET PREDICTION HUB</small>
+</header>
+<main>
+<h2>Welcome, King! 👑</h2>
+<div class="card">
+<small>YOUR VIRTUAL WALLET</small>
+<h2>🪙 <span id="coins">1000</span> Coins</h2>
+</div>
+<h2>🏏 Demo Match</h2>
+<div class="card center">
+<small>VIRTUAL POINTS • DEMO ONLY</small>
+<div class="teams">
+<span>🇮🇳 India</span>
+<span>VS</span>
+<span>🇦🇺 Australia</span>
+</div>
+<p>Who will win?</p>
+<button onclick="predict('India')">India</button>
+<button onclick="predict('Australia')">Australia</button>
+<p id="result">Choose your prediction</p>
+</div>
+<div class="card">
+<h2>🏆 Leaderboard</h2>
+<p>🥇 Cricket King — 1500</p>
+<p>🥈 Super Player — 1200</p>
+<p>🥉 You — <span id="score">1000</span></p>
+</div>
+<p class="center"><small>Demo project. No real-money betting or cash prizes.</small></p>
+</main>
+<script>
+let selected=false;
+function predict(team){
+if(selected){
+document.getElementById('result').innerText='Prediction already submitted!';
+return;
+}
+selected=true;
+document.getElementById('result').innerText='Your prediction: '+team+' ✅';
+document.querySelectorAll('button').forEach(b=>b.disabled=true);
+}
+</script>
+</body>
+</html>
+
